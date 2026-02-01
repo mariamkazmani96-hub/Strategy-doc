@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESLSCA University Strategic Vision 2025-2030</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+      min-height: 100vh;
+      padding: 2rem;
+      color: #334155;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    
+    .header h1 {
+      font-size: 2rem;
+      font-weight: 300;
+      color: #1e293b;
+      letter-spacing: 0.05em;
+    }
+    
+    .header-line {
+      width: 4rem;
+      height: 2px;
+      background: #94a3b8;
+      margin: 0.75rem auto;
+    }
+    
+    .header p {
+      color: #64748b;
+      font-size: 0.875rem;
+      letter-spacing: 0.05em;
+    }
+    
+    /* Section Headers */
+    .section-header {
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+    
+    /* Node Boxes */
+    .node-box {
+      border-radius: 0.375rem;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    
+    .node-box:hover {
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    
+    .node-box.expanded {
+      box-shadow: 0 0 0 2px #94a3b8;
+    }
+    
+    .node-header {
+      padding: 0.625rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .node-header span {
+      font-weight: 500;
+      font-size: 0.875rem;
+    }
+    
+    .node-toggle {
+      font-size: 0.75rem;
+      opacity: 0.6;
+      margin-left: 0.5rem;
+    }
+    
+    .node-content {
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      padding: 1rem;
+      display: none;
+    }
+    
+    .node-box.expanded .node-content {
+      display: block;
+    }
+    
+    .node-content p {
+      font-size: 0.75rem;
+      color: #475569;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+    
+    .node-content ul {
+      list-style: none;
+    }
+    
+    .node-content li {
+      font-size: 0.75rem;
+      color: #475569;
+      margin-bottom: 0.375rem;
+      display: flex;
+      align-items: flex-start;
+    }
+    
+    .node-content li::before {
+      content: "—";
+      color: #94a3b8;
+      margin-right: 0.5rem;
+      flex-shrink: 0;
+    }
+    
+    /* Variants */
+    .node-primary .node-header {
+      background: #1e293b;
+      color: white;
+    }
+    
+    .node-secondary .node-header {
+      background: #334155;
+      color: white;
+    }
+    
+    .node-default .node-header {
+      background: white;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+    }
+    
+    .node-default .node-content {
+      border: 1px solid #cbd5e1;
+      border-top: none;
+    }
+    
+    /* Grid Layouts */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    
+    .grid-7 {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+    }
+    
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+    
+    .grid-2-inner {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+    
+    /* Priorities */
+    .priorities-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 2.5rem;
+    }
+    
+    .priority-box {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.375rem;
+      padding: 0.625rem 1rem;
+      text-align: center;
+      min-width: 130px;
+      transition: background 0.2s;
+    }
+    
+    .priority-box:hover {
+      background: #f8fafc;
+    }
+    
+    .priority-title {
+      font-weight: 500;
+      font-size: 0.875rem;
+      color: #1e293b;
+    }
+    
+    .priority-desc {
+      font-size: 0.75rem;
+      color: #64748b;
+      margin-top: 0.125rem;
+    }
+    
+    /* Goal Banner */
+    .goal-banner {
+      background: #1e293b;
+      color: white;
+      border-radius: 0.375rem;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    
+    .goal-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #94a3b8;
+      margin-bottom: 0.5rem;
+    }
+    
+    .goal-text {
+      font-size: 1.125rem;
+      font-weight: 300;
+    }
+    
+    .goal-text strong {
+      font-weight: 600;
+      color: #fbbf24;
+    }
+    
+    .goal-line {
+      width: 3rem;
+      height: 1px;
+      background: #475569;
+      margin: 1rem auto;
+    }
+    
+    .goal-quote {
+      font-size: 0.875rem;
+      color: #94a3b8;
+      font-style: italic;
+      max-width: 40rem;
+      margin: 0 auto;
+    }
+    
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 2rem;
+      color: #94a3b8;
+      font-size: 0.75rem;
+    }
+    
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .grid-7 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .grid-7 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media print {
+      body {
+        background: white;
+        padding: 1rem;
+      }
+      .node-box {
+        break-inside: avoid;
+      }
+      .node-content {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+    <!-- Header -->
+    <div class="header">
+      <h1>ESLSCA University</h1>
+      <div class="header-line"></div>
+      <p>Strategic Vision 2025–2030</p>
+    </div>
+    
+    <!-- Vision, Mission, Origin -->
+    <div class="grid-3">
+      <div class="node-box node-primary" onclick="toggleNode(this)">
+        <div class="node-header">
+          <span>Vision Statement</span>
+          <span class="node-toggle">+</span>
+        </div>
+        <div class="node-content">
+          <p>ESLSCA University will be the leading university in the region for undergraduate students, postgraduate students, and faculty who value excellence in teaching, learning, research, creative activity, and service to one's community. The University will be known for the competence of its graduates, strong programs and interdisciplinary orientation, welcoming the community onto campus, and its impact on broader society through educational, economic, intellectual, and cultural initiatives.
+
+As we embark on our 2025-2030 strategic journey, we aim to achieve a prominent position on the global stage within the MEA region as a leading institution in management and technology, aiming to rank among the top 30% of institutions in our field.</p>
+        </div>
+      </div>
+      
+      <div class="node-box node-primary" onclick="toggleNode(this)">
+        <div class="node-header">
+          <span>Mission Statement</span>
+          <span class="node-toggle">+</span>
+        </div>
+        <div class="node-content">
+          <p>ESLSCA University empowers learners to become innovative leaders and entrepreneurs through exceptional teaching, applied learning, and interdisciplinary collaboration. We offer a transformative education that equips students with the knowledge, skills, and mindset to excel in emerging fields and drive positive change.
+
+Rooted in research, innovation, and lifelong learning, we prepare graduates to contribute meaningfully to society. By uniting academic excellence with real-world impact, we address societal and economic challenges on a foundation of ethics and integrity.
+
+Beyond the classroom, we engage with industry, communities, and global networks to create growth opportunities for students, faculty, and stakeholders—fostering a diverse, inclusive, and sustainable academic environment.</p>
+        </div>
+      </div>
+      
+      <div class="node-box node-primary" onclick="toggleNode(this)">
+        <div class="node-header">
+          <span>Our Story</span>
+          <span class="node-toggle">+</span>
+        </div>
+        <div class="node-content">
+          <p>In the mid-1990s, Egypt's business landscape faced a turning point. Ambitious professionals sought world-class business education but lacked access to international programs. It was at this moment that a bold vision began to take shape, and from this demand, a dream emerged.
+
+Under a UNDP initiative—and in alignment with both government priorities and evolving market needs—a pioneering executive education program was born, designed to connect Egypt's talent with global business standards. In 1997, the first cohort convened at Cairo's World Trade Center, marking more than the start of an academic program. It signaled the launch of a transformative partnership—one that brought European excellence to Egypt and laid the foundation for a new era in executive learning.
+
+Through an alliance with a renowned French Grande École, European business education standards were not just imported—they were carefully tailored and thoughtfully adapted to Egypt's dynamic context and evolving landscape. The result was more than an MBA; it was a bridge that forged a vital link between local ambition and international expertise.
+
+Within months, corporate executives were walking through ESLSCA's doors—not drawn by a century-old legacy, because there wasn't one; nor by ivy-covered buildings, as there were hardly any buildings. They came because ESLSCA offered something different: a forward-engineered approach towards educational excellence, rooted in practice and reinforced by theory—rather than solely depending on theory—and fueled by tangible, outcome-based credibility.
+
+Every successful MBA graduate became an ambassador. Every corporate partnership funded the next cohort. Every industry connection informed curriculum development. ESLSCA wasn't just growing; it was growing smart.
+
+What started as an audacious experiment has evolved into a bold strategic vision disguised as institutional rebellion.</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Strategic Objectives -->
+    <div class="section-header">Strategic Objectives</div>
+    <div class="grid-7">
+      <div class="node-box node-secondary" onclick="toggleNode(this)">
+        <div class="node-header">
+          <span>Learner Centricity</span>
+          <span class="node-toggle">+</span>
+        </div>
+        <div class="node-content">
+          <ul>
+            <li>Cutting-edge courses</li>
+            <li>Innovative teaching methods</li>
+            <li>Immersive online and campus experiences</li>
+            <li>Equity, accessibility and diversity</li>
+            <li>Develop leaders and change agents</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="node-box node-secondary" onclick="toggleNode(this)">
+        <div class="node-header">
+          <span>Research & Education</span>
+          <span class="node-toggle">+</span>
+        </div>
+        <div class="node-content">
+          <ul>
+            <li>Impactful research partnerships</li>
+            <li>Digital media and analytics</li>
+            <li>Information security</li>
+            <li>International research collaborations</li>
+            <li>Higher-degree research development</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="node-box node-secondary" onclick="toggleNode(this)">
+        <div class="node-header">
+          <span>People</span>
+          <span class="node-toggle">+</span>
+        </div>
+        <div class="node-content">
+          <ul>
+            <li>Support and empower staff</li>
+            <li>Professional development</li>
+            <li>Collaborative culture</li>
+            <li>Health, safety and wellbeing</li>
+            <li>Entrepreneurial mindset</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="node-box node-secondary" onclick="toggleNode(this)">
+        <div class="node-header">
+          <span>Sustainability</span>
+          <span class="node-toggle">+</span>
+        </div>
+        <div class="node-content">
+          <ul>
+            <li>Regional and global engagement</li>
+            <li>Economic and social fabric</li>
+            <li>Industry and government partnerships</li>
+            <li>Thought leadership</li>
+            <li>Environmental responsibility</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="node-box node-secondary" onclick="toggleNode(this)">
+        <div class="node-header">
+          <span>Operational Excellence</span>
+          <span class="node-toggle">+</span>
+        </div>
+        <div class="node-content">
+          <ul>
+            <li>Optimise systems and processes</li>
+            <li>Leverage AI technologies</li>
+            <li>Enhance digital capabilities</li>
+            <li>Agile and responsive operations</li>
+            <li>Infrastructure excellence</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="node-box node-secondary" onclick="toggleNode(this)">
+        <div class="node-header">
+          <span>Entrepreneurship</span>
+          <span class="node-toggle">+</span>
+        </div>
+        <div class="node-content">
+          <ul>
+            <li>Dynamic entrepreneurial culture</li>
+            <li>Innovative solutions and knowledge creation</li>
+            <li>Commercialise ideas</li>
+            <li>Social and economic value creation</li>
+            <li>New venture support</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="node-box node-secondary" onclick="toggleNode(this)">
+        <div class="node-header">
+          <span>Internationalisation</span>
+          <span class="node-toggle">+</span>
+        </div>
+        <div class="node-content">
+          <ul>
+            <li>Glocal Regional Education Hub</li>
+            <li>Global curriculum integration</li>
+            <li>International faculty recruitment</li>
+            <li>Student mobility programmes</li>
+            <li>Cross-border research partnerships</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Core Values & Strengths -->
+    <div class="grid-2">
+      <div>
+        <div class="section-header">Core Values</div>
+        <div class="grid-2-inner">
+          <div class="node-box node-default" onclick="toggleNode(this)">
+            <div class="node-header">
+              <span>Integrity and Respect</span>
+              <span class="node-toggle">+</span>
+            </div>
+            <div class="node-content">
+              <ul>
+                <li>Foundation of all relationships</li>
+                <li>Exemplary nurturing environment</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="node-box node-default" onclick="toggleNode(this)">
+            <div class="node-header">
+              <span>Learner Experience</span>
+              <span class="node-toggle">+</span>
+            </div>
+            <div class="node-content">
+              <ul>
+                <li>Innovative pedagogies</li>
+                <li>Experiential and adaptive learning</li>
+                <li>Transdisciplinary education</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="node-box node-default" onclick="toggleNode(this)">
+            <div class="node-header">
+              <span>Freedom of Thought</span>
+              <span class="node-toggle">+</span>
+            </div>
+            <div class="node-content">
+              <ul>
+                <li>Cultivation of inquiring minds</li>
+                <li>Academic responsibility</li>
+                <li>Critical dialogue</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="node-box node-default" onclick="toggleNode(this)">
+            <div class="node-header">
+              <span>Knowledge Generation</span>
+              <span class="node-toggle">+</span>
+            </div>
+            <div class="node-content">
+              <ul>
+                <li>Dynamic teaching and research</li>
+                <li>Intellectual development</li>
+                <li>Community enrichment</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="node-box node-default" onclick="toggleNode(this)">
+            <div class="node-header">
+              <span>Innovation</span>
+              <span class="node-toggle">+</span>
+            </div>
+            <div class="node-content">
+              <ul>
+                <li>Entrepreneurial mindset</li>
+                <li>New ideas and enterprises</li>
+                <li>Address unmet needs</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="node-box node-default" onclick="toggleNode(this)">
+            <div class="node-header">
+              <span>Inclusivity and Equity</span>
+              <span class="node-toggle">+</span>
+            </div>
+            <div class="node-content">
+              <ul>
+                <li>Dignity for all participants</li>
+                <li>Respect diverse identities</li>
+                <li>Equity in all approaches</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div>
+        <div class="section-header">Distinctive Strengths</div>
+        <div class="grid-2-inner">
+          <div class="node-box node-default" onclick="toggleNode(this)">
+            <div class="node-header">
+              <span>Applied Learning</span>
+              <span class="node-toggle">+</span>
+            </div>
+            <div class="node-content">
+              <ul>
+                <li>Industry partnerships</li>
+                <li>Real-world problem solving</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="node-box node-default" onclick="toggleNode(this)">
+            <div class="node-header">
+              <span>Future-Ready Graduates</span>
+              <span class="node-toggle">+</span>
+            </div>
+            <div class="node-content">
+              <ul>
+                <li>Anticipate workforce demands</li>
+                <li>Technology and social science focus</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="node-box node-default" onclick="toggleNode(this)">
+            <div class="node-header">
+              <span>Programme Expansion</span>
+              <span class="node-toggle">+</span>
+            </div>
+            <div class="node-content">
+              <ul>
+                <li>Clinical Psychology</li>
+                <li>Applied Economics</li>
+                <li>Sports, Design, Fashion, Culinary</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="node-box node-default" onclick="toggleNode(this)">
+            <div class="node-header">
+              <span>Geographic Growth</span>
+              <span class="node-toggle">+</span>
+            </div>
+            <div class="node-content">
+              <ul>
+                <li>New campuses in Egypt</li>
+                <li>Expanding MEA presence</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="node-box node-default" onclick="toggleNode(this)">
+            <div class="node-header">
+              <span>Technology Integration</span>
+              <span class="node-toggle">+</span>
+            </div>
+            <div class="node-content">
+              <ul>
+                <li>Online and hybrid learning</li>
+                <li>AI integration across operations</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="node-box node-default" onclick="toggleNode(this)">
+            <div class="node-header">
+              <span>Work and Life Ethics</span>
+              <span class="node-toggle">+</span>
+            </div>
+            <div class="node-content">
+              <ul>
+                <li>Integrity and accountability</li>
+                <li>Resilience and purpose</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Strategic Priorities -->
+    <div class="section-header">Strategic Priorities</div>
+    <div class="priorities-container">
+      <div class="priority-box">
+        <div class="priority-title">Inclusive</div>
+        <div class="priority-desc">Welcoming environment for all</div>
+      </div>
+      <div class="priority-box">
+        <div class="priority-title">Interdisciplinary</div>
+        <div class="priority-desc">Breaking traditional silos</div>
+      </div>
+      <div class="priority-box">
+        <div class="priority-title">Innovative</div>
+        <div class="priority-desc">Novel approaches to education</div>
+      </div>
+      <div class="priority-box">
+        <div class="priority-title">Impactful</div>
+        <div class="priority-desc">Driving positive change</div>
+      </div>
+      <div class="priority-box">
+        <div class="priority-title">International</div>
+        <div class="priority-desc">Global outlook and partnerships</div>
+      </div>
+      <div class="priority-box">
+        <div class="priority-title">Sustainable</div>
+        <div class="priority-desc">Environmental and social responsibility</div>
+      </div>
+      <div class="priority-box">
+        <div class="priority-title">Entrepreneurial</div>
+        <div class="priority-desc">Mindset and ecosystem cultivation</div>
+      </div>
+      <div class="priority-box">
+        <div class="priority-title">Agile</div>
+        <div class="priority-desc">Reactive and proactive adaptation</div>
+      </div>
+      <div class="priority-box">
+        <div class="priority-title">Ethical</div>
+        <div class="priority-desc">Highest standards of conduct</div>
+      </div>
+      <div class="priority-box">
+        <div class="priority-title">Accessible</div>
+        <div class="priority-desc">Equitable access to success</div>
+      </div>
+    </div>
+    
+    <!-- Goal Banner -->
+    <div class="goal-banner">
+      <div class="goal-label">Strategic Goal 2030</div>
+      <div class="goal-text">
+        Position ESLSCA among the <strong>top 30%</strong> of leading higher education institutions in the MEA region
+      </div>
+      <div class="goal-line"></div>
+      <div class="goal-quote">
+        "Those who thrive aren't those who necessarily follow tradition, but rather those who are passionate enough to reform it."
+      </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer">
+      <p>Click any section to expand details</p>
+      <p style="margin-top: 0.25rem;">Confidential</p>
+    </div>
+    
+  </div>
+  
+  <script>
+    function toggleNode(element) {
+      element.classList.toggle('expanded');
+      const toggle = element.querySelector('.node-toggle');
+      if (toggle) {
+        toggle.textContent = element.classList.contains('expanded') ? '−' : '+';
+      }
+    }
+  </script>
+</body>
+</html>
